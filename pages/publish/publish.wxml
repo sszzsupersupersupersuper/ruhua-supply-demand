@@ -1,0 +1,73 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="state-wrap">
+        <view class="spinner"></view>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="login-block">
+        <text class="login-title">登录后发布供求信息</text>
+        <text class="login-desc">微信一键登录，即可发布招工、租房、货运等供求信息</text>
+        <button class="btn-primary login-btn" bindtap="onLogin" loading="{{loggingIn}}" disabled="{{loggingIn}}">微信一键登录</button>
+        <text wx:if="{{loginError}}" class="login-error">{{loginError}}</text>
+    </view>
+
+    <block wx:else>
+        <view class="city-hint">当前发布城市：{{city}}</view>
+
+        <view class="form-card">
+            <view class="field-row">
+                <text class="field-label">类型</text>
+                <view class="seg">
+                    <view class="seg-item {{type === 'supply' ? 'seg-supply' : ''}}" data-key="supply" bindtap="onTypeTap">供</view>
+                    <view class="seg-item {{type === 'demand' ? 'seg-demand' : ''}}" data-key="demand" bindtap="onTypeTap">求</view>
+                </view>
+            </view>
+
+            <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+                <view class="field-row">
+                    <text class="field-label">分类</text>
+                    <text class="field-value {{categoryIndex < 0 ? 'placeholder' : ''}}">{{categoryIndex >= 0 ? categories[categoryIndex] : '请选择分类'}}</text>
+                    <text class="arrow">›</text>
+                </view>
+            </picker>
+
+            <view class="field-col">
+                <text class="field-label">标题</text>
+                <input class="input" placeholder="一句话说明供求内容" value="{{title}}" bindinput="onTitleInput" maxlength="50" />
+            </view>
+
+            <view class="field-col">
+                <text class="field-label">详情描述</text>
+                <textarea class="textarea" placeholder="补充价格、地点、要求等详细信息" value="{{detail}}" bindinput="onDetailInput" maxlength="1000" />
+            </view>
+
+            <view class="field-col">
+                <text class="field-label">图片（最多 9 张）</text>
+                <view class="img-grid">
+                    <view class="img-cell" wx:for="{{images}}" wx:key="*this">
+                        <image class="img-thumb" src="{{item}}" mode="aspectFill" data-src="{{item}}" bindtap="previewImage"></image>
+                        <view class="img-remove" data-idx="{{index}}" catchtap="removeImage">×</view>
+                    </view>
+                    <view class="img-cell img-add" wx:if="{{images.length < 9}}" bindtap="chooseImages">
+                        <text class="img-add-plus">+</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="field-col">
+                <text class="field-label">微信号（联系方式）</text>
+                <input class="input" placeholder="选填，便于对方联系你" value="{{wechat}}" bindinput="onWechatInput" maxlength="40" />
+            </view>
+
+            <picker mode="selector" range="{{validityLabels}}" value="{{validityIndex}}" bindchange="onValidityChange">
+                <view class="field-row">
+                    <text class="field-label">展示时长</text>
+                    <text class="field-value">{{validityLabels[validityIndex]}}</text>
+                    <text class="arrow">›</text>
+                </view>
+            </picker>
+        </view>
+
+        <button class="btn-primary submit-btn" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting}}">发布</button>
+        <text class="form-tip">发布即同意遵守平台规范，过期自动下架</text>
+    </block>
+</view>

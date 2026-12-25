@@ -1,0 +1,68 @@
+<view class="page">
+    <view wx:if="{{loading}}" class="state-wrap">
+        <view class="spinner"></view>
+    </view>
+
+    <view wx:elif="{{error}}" class="state-wrap">
+        <text class="state-icon">!</text>
+        <text class="state-title">无法查看</text>
+        <text class="state-desc">{{error}}</text>
+        <button class="btn-primary retry-btn" bindtap="onRetry">重新加载</button>
+    </view>
+
+    <block wx:else>
+        <swiper wx:if="{{post.images.length > 0}}" class="gallery" indicator-dots="{{post.images.length > 1}}" circular="{{post.images.length > 1}}">
+            <swiper-item wx:for="{{post.images}}" wx:key="*this">
+                <image class="gallery-img" src="{{item}}" mode="aspectFill"></image>
+            </swiper-item>
+        </swiper>
+
+        <view class="card info-card">
+            <view class="price-title-row">
+                <text class="detail-title">{{post.title}}</text>
+                <text class="tag {{post.type === 'supply' ? 'tag-supply' : 'tag-demand'}}">{{post.typeLabel}}</text>
+            </view>
+            <view class="detail-meta">
+                <text class="meta-item">{{post.category}}</text>
+                <text class="meta-item">{{post.city}}</text>
+                <text class="meta-item">{{post.time}}</text>
+            </view>
+            <text class="detail-body" wx:if="{{post.detail}}">{{post.detail}}</text>
+            <view class="owner-row">
+                <text class="owner">发布人：{{post.ownerName}}</text>
+                <text class="owner-date">{{post.date}}</text>
+            </view>
+        </view>
+
+        <view class="card contact-card" wx:if="{{post.hasWechat}}">
+            <text class="contact-label">联系方式（微信号）</text>
+            <view class="contact-row">
+                <text class="contact-value">{{post.wechat}}</text>
+                <button class="copy-btn" size="mini" bindtap="copyWechat">复制</button>
+            </view>
+        </view>
+
+        <view class="actions">
+            <button class="action-btn {{isFavorited ? 'action-fav-active' : ''}}" bindtap="onToggleFavorite" disabled="{{favoriting}}">
+                {{isFavorited ? '❤ 已收藏' : '♡ 收藏'}}
+            </button>
+            <button class="action-btn action-share" open-type="share">分享</button>
+        </view>
+
+        <view class="card msg-card">
+            <text class="msg-title">留言咨询（{{messages.length}}）</text>
+            <view wx:if="{{messages.length === 0}}" class="msg-empty">还没有留言，来咨询一下吧</view>
+            <view class="msg-item" wx:for="{{messages}}" wx:key="id">
+                <view class="msg-item-head">
+                    <text class="msg-owner">{{item.ownerName}}</text>
+                    <text class="msg-time">{{item.time}}</text>
+                </view>
+                <text class="msg-content">{{item.content}}</text>
+            </view>
+            <view class="msg-input-row">
+                <input class="msg-input" placeholder="写下你的咨询…" value="{{msgContent}}" bindinput="onMsgInput" maxlength="200" />
+                <button class="msg-send" size="mini" bindtap="onSendMessage" disabled="{{msgSubmitting}}">发送</button>
+            </view>
+        </view>
+    </block>
+</view>

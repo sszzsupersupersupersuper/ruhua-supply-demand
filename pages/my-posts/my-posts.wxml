@@ -1,0 +1,45 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="state-wrap">
+        <view class="spinner"></view>
+    </view>
+
+    <view wx:elif="{{authState === 'signed-out'}}" class="login-block">
+        <text class="login-title">登录后查看我的帖子</text>
+        <button class="btn-primary login-btn" bindtap="onLogin" loading="{{loggingIn}}" disabled="{{loggingIn}}">微信一键登录</button>
+    </view>
+
+    <block wx:else>
+        <view wx:if="{{loading}}" class="state-wrap"><view class="spinner"></view></view>
+
+        <view wx:elif="{{error}}" class="state-wrap">
+            <text class="state-icon">!</text>
+            <text class="state-title">加载失败</text>
+            <text class="state-desc">{{error}}</text>
+            <button class="btn-primary retry-btn" bindtap="load">重新加载</button>
+        </view>
+
+        <view wx:elif="{{posts.length === 0}}" class="state-wrap">
+            <text class="state-icon">📋</text>
+            <text class="state-title">还没有发布过帖子</text>
+            <text class="state-desc">去发布你的第一条供求信息吧</text>
+        </view>
+
+        <block wx:else>
+            <view class="card item" wx:for="{{posts}}" wx:key="id" data-id="{{item.id}}" bindtap="openPost">
+                <view class="item-head">
+                    <text class="item-title">{{item.title}}</text>
+                    <text class="status {{item.status === '展示中' ? 'status-on' : 'status-off'}}">{{item.status}}</text>
+                </view>
+                <view class="item-meta">
+                    <text class="tag {{item.typeLabel === '供' ? 'tag-supply' : 'tag-demand'}}">{{item.typeLabel}}</text>
+                    <text class="item-cat">{{item.category}}</text>
+                    <text class="item-time">{{item.time}}</text>
+                </view>
+                <view class="item-actions">
+                    <button class="mini-btn mini-refresh" size="mini" data-id="{{item.id}}" catchtap="onRefresh">刷新</button>
+                    <button class="mini-btn mini-delete" size="mini" data-id="{{item.id}}" catchtap="onDelete">删除</button>
+                </view>
+            </view>
+        </block>
+    </block>
+</view>

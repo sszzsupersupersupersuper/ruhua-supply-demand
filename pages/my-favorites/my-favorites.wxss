@@ -1,0 +1,84 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 24rpx;
+}
+
+.item {
+    display: flex;
+    margin-bottom: 16rpx;
+}
+
+.item-cover {
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 12rpx;
+    flex-shrink: 0;
+    background: #f0f1f2;
+}
+
+.item-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    margin-left: 20rpx;
+}
+
+.item-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #1f2329;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.item-meta {
+    display: flex;
+    align-items: center;
+    margin-top: 10rpx;
+}
+
+.item-cat {
+    margin-left: 12rpx;
+    font-size: 24rpx;
+    color: #8a8f99;
+}
+
+.item-time {
+    margin-left: auto;
+    font-size: 22rpx;
+    color: #b0b4bb;
+}
+
+.mini-btn {
+    align-self: flex-start;
+    margin-top: 16rpx;
+    font-size: 24rpx;
+}
+
+.mini-remove {
+    background: #fdeeee;
+    color: #c62828;
+}
+
+.login-block {
+    margin-top: 80rpx;
+}
+
+.login-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #1f2329;
+    margin-bottom: 48rpx;
+}
+
+.login-btn {
+    width: 480rpx;
+}
+
+.retry-btn {
+    margin-top: 24rpx;
+    padding: 0 60rpx;
+}

@@ -1,0 +1,43 @@
+<view class="page">
+    <view wx:if="{{authState === 'checking'}}" class="state-wrap">
+        <view class="spinner"></view>
+    </view>
+
+    <block wx:else>
+        <view class="profile-head">
+            <view class="avatar">{{avatar}}</view>
+            <view class="profile-info">
+                <text class="nick">{{authState === 'signed-in' ? nick : '点击登录'}}</text>
+                <text class="sub">{{authState === 'signed-in' ? ('常驻城市：' + city) : '登录后发布和管理供求信息'}}</text>
+            </view>
+            <button wx:if="{{authState === 'signed-out'}}" class="head-login" size="mini" bindtap="onLogin" loading="{{loggingIn}}" disabled="{{loggingIn}}">微信一键登录</button>
+        </view>
+
+        <view class="menu">
+            <view class="menu-item" bindtap="goMyPosts">
+                <text class="menu-icon">📋</text>
+                <text class="menu-text">我的帖子</text>
+                <text class="menu-arrow">›</text>
+            </view>
+            <view class="menu-item" bindtap="goMyFavorites">
+                <text class="menu-icon">⭐</text>
+                <text class="menu-text">我的收藏</text>
+                <text class="menu-arrow">›</text>
+            </view>
+            <view class="menu-item" bindtap="goCitySelect">
+                <text class="menu-icon">📍</text>
+                <text class="menu-text">切换城市</text>
+                <text class="menu-value">{{city || '未选择'}}</text>
+                <text class="menu-arrow">›</text>
+            </view>
+        </view>
+
+        <view class="menu" wx:if="{{authState === 'signed-in'}}">
+            <view class="menu-item" bindtap="onLogout">
+                <text class="menu-icon">🚪</text>
+                <text class="menu-text menu-danger">退出登录</text>
+                <text class="menu-arrow">›</text>
+            </view>
+        </view>
+    </block>
+</view>

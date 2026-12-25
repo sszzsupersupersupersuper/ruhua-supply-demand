@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/square/square",
+    "pages/publish/publish",
+    "pages/profile/profile",
+    "pages/detail/detail",
+    "pages/city-select/city-select",
+    "pages/my-posts/my-posts",
+    "pages/my-favorites/my-favorites"
+  ],
+  "window": {
+    "navigationBarTitleText": "俄华同城供求",
+    "navigationBarBackgroundColor": "#c62828",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a8f99",
+    "selectedColor": "#c62828",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/square/square",
+        "text": "供求广场"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "发布"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

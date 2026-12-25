@@ -1,0 +1,18 @@
+# 依赖与构建产物
+node_modules/
+miniprogram_npm/
+
+# 微信开发者工具个人配置
+project.private.config.json
+
+# 预览二维码与 WorkBuddy 本地产物
+preview_qrcode.png
+*.miora
+
+# WorkBuddy 内部元数据
+.workbuddy/
+.wbapp_*.genie
+.wbapp_*.privacy.json
+
+# 系统文件
+.DS_Store
